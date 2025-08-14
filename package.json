@@ -1,0 +1,23 @@
+{
+  "name": "ponto-eletronico",
+  "version": "1.0.0",
+  "description": "Employee time tracking system with geofencing and admin panel",
+  "workspaces": [
+    "apps/*",
+    "functions"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:web\" \"npm:dev:functions\"",
+    "dev:web": "cd apps/web && vite",
+    "dev:functions": "cd functions && firebase emulators:start --only functions,firestore,auth,hosting,storage",
+    "build": "cd apps/web && vite build && cd ../functions && npm run build",
+    "deploy": "firebase deploy",
+    "lint": "eslint . --ext .ts,.tsx",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "eslint": "^8.45.0",
+    "prettier": "^3.0.0"
+  }
+}
